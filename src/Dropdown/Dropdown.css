@@ -1,0 +1,118 @@
+/* Основной контейнер */
+.dropdown-container {
+    position: relative;
+    width: 250px; /* Уменьшили ширину */
+    margin: 0 auto; /* Центрируем */
+}
+
+/* Скрытый элемент для скринридеров */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Кнопка-триггер с правильным контрастом */
+.dropdown-trigger {
+    width: 100%;
+    padding: 10px 14px; /* Уменьшили паддинг */
+    border: 2px solid #333;
+    border-radius: 6px; /* Уменьшили радиус */
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px; /* Уменьшили шрифт */
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+.dropdown-trigger:hover {
+    border-color: #0066cc;
+    background-color: #f8f9fa;
+}
+
+.dropdown-trigger:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+/* Список опций */
+.dropdown-listbox {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 4px 0 0 0;
+    padding: 0;
+    border: 2px solid #333;
+    border-radius: 6px; /* Уменьшили радиус */
+    background: white;
+    list-style: none;
+    max-height: 250px; /* Уменьшили максимальную высоту */
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Отдельная опция */
+.dropdown-option {
+    padding: 10px 14px; /* Уменьшили паддинг */
+    cursor: pointer;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s;
+    color: #333;
+    font-size: 14px; /* Уменьшили шрифт */
+}
+
+.dropdown-option:last-child {
+    border-bottom: none;
+}
+
+/* Ховер состояние */
+.dropdown-option:hover {
+    background-color: #f0f8ff;
+    color: #0066cc;
+}
+
+/* Фокус состояние */
+.dropdown-option.focused {
+    background-color: #e6f2ff;
+    outline: 2px solid #0066cc;
+    outline-offset: -2px;
+}
+
+/* Выбранная опция */
+.dropdown-option.selected {
+    background-color: #0066cc;
+    color: white;
+    font-weight: 600;
+    position: relative;
+}
+
+/* Галочка для выбранной опции */
+.dropdown-option.selected::after {
+    content: "✓";
+    position: absolute;
+    right: 14px;
+    font-weight: bold;
+}
+
+/* Стрелка */
+.dropdown-arrow {
+    font-size: 10px; /* Уменьшили размер */
+    color: #666;
+    transition: transform 0.2s;
+}
+
+.dropdown-arrow.open {
+    transform: rotate(180deg);
+}
