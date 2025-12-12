@@ -152,6 +152,7 @@ const Dropdown: React.FC<DropdownProps> = ({
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             aria-controls="dropdown-listbox"
+            aria-label={label}
         >
             <label
                 id="dropdown-label"
